@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1200" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0f1c"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="meridian-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="apex-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="unified-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#sbg)"/>
+
+  <!-- Title -->
+  <text x="600" y="35" text-anchor="middle" fill="#94a3b8" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" letter-spacing="3">THE SCHEMA CONFLICT</text>
+
+  <!-- MERIDIAN (Left) -->
+  <g transform="translate(40, 60)">
+    <!-- Header -->
+    <rect width="340" height="36" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+    <circle cx="18" cy="18" r="6" fill="#3b82f6"/>
+    <text x="34" y="23" fill="#93c5fd" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700">MERIDIAN COMMERCE</text>
+    <text x="290" y="23" fill="#3b82f6" font-family="'SF Mono',Consolas,monospace" font-size="9" opacity="0.7">Lakebase</text>
+
+    <!-- customers table -->
+    <g transform="translate(0, 48)">
+      <rect width="340" height="180" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <rect width="340" height="24" rx="6" fill="#1e293b"/>
+      <text x="12" y="16" fill="#93c5fd" font-family="'SF Mono',Consolas,monospace" font-size="10" font-weight="600">customers</text>
+      <g fill="#94a3b8" font-family="'SF Mono',Consolas,monospace" font-size="9">
+        <text x="16" y="42"><tspan fill="#c084fc">customer_id</tspan>  <tspan fill="#64748b">INT</tspan></text>
+        <text x="16" y="60"><tspan fill="#e2e8f0">first_name</tspan>   <tspan fill="#64748b">STRING</tspan></text>
+        <text x="16" y="78"><tspan fill="#e2e8f0">last_name</tspan>    <tspan fill="#64748b">STRING</tspan></text>
+        <text x="16" y="96"><tspan fill="#fbbf24">email</tspan>        <tspan fill="#64748b">STRING</tspan></text>
+        <text x="16" y="114"><tspan fill="#e2e8f0">phone</tspan>       <tspan fill="#64748b">STRING</tspan></text>
+        <text x="16" y="132"><tspan fill="#fb923c">region</tspan>      <tspan fill="#64748b">STRING</tspan>  <tspan fill="#475569">"Northeast"</tspan></text>
+        <text x="16" y="150"><tspan fill="#e2e8f0">is_active</tspan>   <tspan fill="#64748b">BOOLEAN</tspan></text>
+        <text x="16" y="168"><tspan fill="#e2e8f0">created_at</tspan>  <tspan fill="#64748b">DATE</tspan></text>
+      </g>
+    </g>
+
+    <!-- orders table -->
+    <g transform="translate(0, 242)">
+      <rect width="340" height="144" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <rect width="340" height="24" rx="6" fill="#1e293b"/>
+      <text x="12" y="16" fill="#93c5fd" font-family="'SF Mono',Consolas,monospace" font-size="10" font-weight="600">orders</text>
+      <g fill="#94a3b8" font-family="'SF Mono',Consolas,monospace" font-size="9">
+        <text x="16" y="42"><tspan fill="#c084fc">order_id</tspan>       <tspan fill="#64748b">INT</tspan></text>
+        <text x="16" y="60"><tspan fill="#e2e8f0">customer_id</tspan>    <tspan fill="#64748b">INT</tspan></text>
+        <text x="16" y="78"><tspan fill="#e2e8f0">order_date</tspan>     <tspan fill="#64748b">DATE</tspan></text>
+        <text x="16" y="96"><tspan fill="#34d399">total_amount</tspan>   <tspan fill="#64748b">DOUBLE</tspan>  <tspan fill="#475569">USD only</tspan></text>
+        <text x="16" y="114"><tspan fill="#f472b6">status</tspan>        <tspan fill="#64748b">STRING</tspan>  <tspan fill="#475569">"completed"</tspan></text>
+        <text x="16" y="132"><tspan fill="#e2e8f0">payment_method</tspan><tspan fill="#64748b"> STRING</tspan></text>
+      </g>
+    </g>
+  </g>
+
+  <!-- APEX (Right) -->
+  <g transform="translate(820, 60)">
+    <!-- Header -->
+    <rect width="340" height="36" rx="8" fill="#422006" stroke="#f59e0b" stroke-width="1"/>
+    <circle cx="18" cy="18" r="6" fill="#f59e0b"/>
+    <text x="34" y="23" fill="#fcd34d" font-family="'SF Mono',Consolas,monospace" font-size="12" font-weight="700">APEX RETAIL</text>
+    <text x="290" y="23" fill="#f59e0b" font-family="'SF Mono',Consolas,monospace" font-size="9" opacity="0.7">Snowflake</text>
+
+    <!-- clients table -->
+    <g transform="translate(0, 48)">
+      <rect width="340" height="198" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <rect width="340" height="24" rx="6" fill="#1e293b"/>
+      <text x="12" y="16" fill="#fcd34d" font-family="'SF Mono',Consolas,monospace" font-size="10" font-weight="600">clients</text>
+      <g fill="#94a3b8" font-family="'SF Mono',Consolas,monospace" font-size="9">
+        <text x="16" y="42"><tspan fill="#c084fc">client_code</tspan>       <tspan fill="#64748b">VARCHAR</tspan> <tspan fill="#475569">APX-C-0001</tspan></text>
+        <text x="16" y="60"><tspan fill="#e2e8f0">full_name</tspan>         <tspan fill="#64748b">VARCHAR</tspan></text>
+        <text x="16" y="78"><tspan fill="#fbbf24">contact_email</tspan>     <tspan fill="#64748b">VARCHAR</tspan></text>
+        <text x="16" y="96"><tspan fill="#e2e8f0">phone_number</tspan>      <tspan fill="#64748b">VARCHAR</tspan></text>
+        <text x="16" y="114"><tspan fill="#e2e8f0">client_type</tspan>      <tspan fill="#64748b">VARCHAR</tspan> <tspan fill="#475569">WHOLESALE</tspan></text>
+        <text x="16" y="132"><tspan fill="#fb923c">territory_code</tspan>   <tspan fill="#64748b">VARCHAR</tspan> <tspan fill="#475569">"NE"</tspan></text>
+        <text x="16" y="150"><tspan fill="#e2e8f0">acct_status</tspan>      <tspan fill="#64748b">VARCHAR</tspan></text>
+        <text x="16" y="168"><tspan fill="#e2e8f0">onboarded_date</tspan>   <tspan fill="#64748b">DATE</tspan></text>
+        <text x="16" y="186"><tspan fill="#e2e8f0">credit_limit</tspan>     <tspan fill="#64748b">DECIMAL</tspan></text>
+      </g>
+    </g>
+
+    <!-- purchase_orders table -->
+    <g transform="translate(0, 260)">
+      <rect width="340" height="162" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <rect width="340" height="24" rx="6" fill="#1e293b"/>
+      <text x="12" y="16" fill="#fcd34d" font-family="'SF Mono',Consolas,monospace" font-size="10" font-weight="600">purchase_orders</text>
+      <g fill="#94a3b8" font-family="'SF Mono',Consolas,monospace" font-size="9">
+        <text x="16" y="42"><tspan fill="#c084fc">po_number</tspan>        <tspan fill="#64748b">VARCHAR</tspan> <tspan fill="#475569">PO-2024-00001</tspan></text>
+        <text x="16" y="60"><tspan fill="#e2e8f0">client_code</tspan>      <tspan fill="#64748b">VARCHAR</tspan></text>
+        <text x="16" y="78"><tspan fill="#e2e8f0">purchase_date</tspan>    <tspan fill="#64748b">DATE</tspan></text>
+        <text x="16" y="96"><tspan fill="#34d399">order_total</tspan>      <tspan fill="#64748b">DECIMAL</tspan> <tspan fill="#475569">multi-currency!</tspan></text>
+        <text x="16" y="114"><tspan fill="#34d399">currency</tspan>        <tspan fill="#64748b">VARCHAR</tspan> <tspan fill="#475569">USD/EUR/GBP</tspan></text>
+        <text x="16" y="132"><tspan fill="#f472b6">po_status</tspan>       <tspan fill="#64748b">VARCHAR</tspan> <tspan fill="#475569">"FULFILLED"</tspan></text>
+        <text x="16" y="150"><tspan fill="#e2e8f0">shipping_method</tspan> <tspan fill="#64748b">VARCHAR</tspan></text>
+      </g>
+    </g>
+  </g>
+
+  <!-- CENTER: Mapping arrows -->
+  <g transform="translate(400, 100)">
+    <!-- email match -->
+    <g transform="translate(0, 58)">
+      <line x1="0" y1="0" x2="400" y2="22" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+      <rect x="155" y="-6" width="90" height="18" rx="9" fill="#422006" stroke="#fbbf24" stroke-width="0.5"/>
+      <text x="200" y="7" text-anchor="middle" fill="#fbbf24" font-family="'SF Mono',Consolas,monospace" font-size="7" font-weight="600">email match</text>
+    </g>
+
+    <!-- region mapping -->
+    <g transform="translate(0, 94)">
+      <line x1="0" y1="0" x2="400" y2="40" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+      <rect x="140" y="8" width="120" height="18" rx="9" fill="#431407" stroke="#fb923c" stroke-width="0.5"/>
+      <text x="200" y="20" text-anchor="middle" fill="#fb923c" font-family="'SF Mono',Consolas,monospace" font-size="7" font-weight="600">NE → Northeast</text>
+    </g>
+
+    <!-- amount conversion -->
+    <g transform="translate(0, 200)">
+      <line x1="0" y1="0" x2="400" y2="10" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+      <rect x="130" y="-6" width="140" height="18" rx="9" fill="#052e16" stroke="#34d399" stroke-width="0.5"/>
+      <text x="200" y="7" text-anchor="middle" fill="#34d399" font-family="'SF Mono',Consolas,monospace" font-size="7" font-weight="600">USD conversion needed</text>
+    </g>
+
+    <!-- status normalization -->
+    <g transform="translate(0, 232)">
+      <line x1="0" y1="0" x2="400" y2="20" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+      <rect x="125" y="2" width="150" height="18" rx="9" fill="#500724" stroke="#f472b6" stroke-width="0.5"/>
+      <text x="200" y="14" text-anchor="middle" fill="#f472b6" font-family="'SF Mono',Consolas,monospace" font-size="7" font-weight="600">FULFILLED → completed</text>
+    </g>
+  </g>
+
+  <!-- Overlap badge -->
+  <g transform="translate(520, 468)">
+    <rect width="160" height="28" rx="14" fill="#1e293b" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="80" y="18" text-anchor="middle" fill="#c4b5fd" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600">~15% customer overlap</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="510" text-anchor="middle" fill="#475569" font-family="Inter,system-ui,sans-serif" font-size="9" letter-spacing="1">SAME DOMAIN  ·  DIFFERENT SCHEMAS  ·  UNIFIED BY THE PLUGIN</text>
+</svg>
