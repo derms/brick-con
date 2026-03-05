@@ -16,14 +16,7 @@
 
 ## What is this?
 
-This is our entry for **brick-con**, an internal Databricks competition. It contains:
-
-- **`unified-data-model/`** -- a Claude Code plugin that unifies multi-source data into a governed model on Databricks
-- **`zero-to-hero/`** -- a complete end-to-end demo showcasing a post-acquisition data unification scenario
-
-### The Plugin: unified-data-model
-
-**unified-data-model** is a Claude Code plugin that handles the hard parts of multi-source data unification:
+**unified-data-model** is a Claude Code plugin that unifies data from multiple sources into a single, governed data model on Databricks. It handles the hard parts:
 
 - **Schema conflicts** -- different column names, data types, and ID formats across systems
 - **Currency conversion** -- multi-currency orders normalized to a single base
@@ -45,7 +38,7 @@ Your company just acquired another company. Same business domain. Completely dif
 
 Customers are `customers` in one system and `clients` in the other. Regions are `"Northeast"` vs `"NE"`. Orders are in USD vs multi-currency. Status codes are `"completed"` vs `"FULFILLED"`. And ~15% of customers exist in both systems.
 
-**brick-con solves this in 6 phases.**
+**unified-data-model solves this in 6 phases.**
 
 ---
 
@@ -236,5 +229,5 @@ unified-data-model/
 ---
 
 <p align="center">
-  <sub>Built for <strong>brick-con</strong> with <a href="https://github.com/databricks-solutions/ai-dev-kit">Databricks AI Dev Kit</a> and <a href="https://claude.ai/claude-code">Claude Code</a></sub>
+  <sub>Built with <a href="https://github.com/databricks-solutions/ai-dev-kit">Databricks AI Dev Kit</a> and <a href="https://claude.ai/claude-code">Claude Code</a></sub>
 </p>
