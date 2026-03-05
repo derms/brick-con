@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "databricks": {
+      "command": "/Users/dermot.smyth/.ai-dev-kit/.venv/bin/python",
+      "args": ["/Users/dermot.smyth/.ai-dev-kit/repo/databricks-mcp-server/run_server.py"],
+      "env": {"DATABRICKS_CONFIG_PROFILE": "dermot-brick-con-eu"}
+    }
+  }
+}

@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
@@ -76,12 +77,13 @@ def get_warehouse_id(profile: str) -> str:
 _warehouse_id: str = ""
 
 
-def run_sql(profile: str, sql: str, timeout: int = 60) -> dict:
+def run_sql(profile: str, sql: str, timeout: int = 50) -> dict:
     """Execute SQL via Databricks CLI."""
+    wait = min(timeout, 50)  # Starter warehouses cap at 50s
     payload = {
         "statement": sql,
         "warehouse_id": _warehouse_id,
-        "wait_timeout": f"{timeout}s",
+        "wait_timeout": f"{wait}s",
         "on_wait_timeout": "CANCEL",
     }
     cmd = [
@@ -330,7 +332,8 @@ def main():
     print("[5/5] Exporting overlap customers...")
     # Pick ~15% of customers to also exist in Apex (simulating pre-acquisition overlap)
     overlap = random.sample(customers, int(len(customers) * 0.15))
-    overlap_file = "scripts/.meridian_overlap.json"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    overlap_file = os.path.join(script_dir, ".meridian_overlap.json")
     with open(overlap_file, "w") as f:
         json.dump([{"email": c["email"], "first_name": c["first_name"], "last_name": c["last_name"], "region": c["region"]} for c in overlap], f, indent=2)
     print(f"  Exported {len(overlap)} overlap customers to {overlap_file}")

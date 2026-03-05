@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "created_at": "2026-03-05T10:30:00Z",
+  "sources": [
+    {
+      "catalog": "meridian",
+      "schema": "public",
+      "type": "federated",
+      "connection": "meridian_lakebase",
+      "connection_type": "POSTGRESQL",
+      "display_name": "Meridian Commerce (Lakebase)",
+      "tables": [
+        {
+          "name": "customers",
+          "row_count": 500,
+          "columns": [
+            {"name": "customer_id", "type": "INT", "nullable": false},
+            {"name": "first_name", "type": "VARCHAR(100)", "nullable": true},
+            {"name": "last_name", "type": "VARCHAR(100)", "nullable": true},
+            {"name": "email", "type": "VARCHAR(200)", "nullable": true},
+            {"name": "phone", "type": "VARCHAR(30)", "nullable": true},
+            {"name": "region", "type": "VARCHAR(50)", "nullable": true},
+            {"name": "is_active", "type": "BOOLEAN", "nullable": true},
+            {"name": "created_at", "type": "DATE", "nullable": true}
+          ]
+        },
+        {
+          "name": "products",
+          "row_count": 100,
+          "columns": [
+            {"name": "product_id", "type": "INT", "nullable": false},
+            {"name": "name", "type": "VARCHAR(300)", "nullable": true},
+            {"name": "category", "type": "VARCHAR(50)", "nullable": true},
+            {"name": "subcategory", "type": "VARCHAR(50)", "nullable": true},
+            {"name": "price", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "cost", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "brand", "type": "VARCHAR(100)", "nullable": true},
+            {"name": "is_active", "type": "BOOLEAN", "nullable": true}
+          ]
+        },
+        {
+          "name": "orders",
+          "row_count": 2000,
+          "columns": [
+            {"name": "order_id", "type": "INT", "nullable": false},
+            {"name": "customer_id", "type": "INT", "nullable": true},
+            {"name": "order_date", "type": "DATE", "nullable": true},
+            {"name": "total_amount", "type": "DECIMAL(12,2)", "nullable": true},
+            {"name": "status", "type": "VARCHAR(20)", "nullable": true},
+            {"name": "payment_method", "type": "VARCHAR(30)", "nullable": true},
+            {"name": "shipping_address_region", "type": "VARCHAR(50)", "nullable": true}
+          ]
+        },
+        {
+          "name": "order_items",
+          "row_count": 4232,
+          "columns": [
+            {"name": "item_id", "type": "INT", "nullable": false},
+            {"name": "order_id", "type": "INT", "nullable": true},
+            {"name": "product_id", "type": "INT", "nullable": true},
+            {"name": "quantity", "type": "INT", "nullable": true},
+            {"name": "unit_price", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "line_total", "type": "DECIMAL(10,2)", "nullable": true}
+          ]
+        }
+      ]
+    },
+    {
+      "catalog": "apex_retail",
+      "schema": "operations",
+      "type": "federated",
+      "connection": "apex_snowflake",
+      "connection_type": "SNOWFLAKE",
+      "display_name": "Apex Retail (Snowflake)",
+      "tables": [
+        {
+          "name": "clients",
+          "row_count": 15,
+          "columns": [
+            {"name": "CLIENT_CODE", "type": "STRING", "nullable": false},
+            {"name": "FULL_NAME", "type": "STRING", "nullable": false},
+            {"name": "CONTACT_EMAIL", "type": "STRING", "nullable": true},
+            {"name": "PHONE_NUMBER", "type": "STRING", "nullable": true},
+            {"name": "CLIENT_TYPE", "type": "STRING", "nullable": true},
+            {"name": "TERRITORY_CODE", "type": "STRING", "nullable": true},
+            {"name": "ACCT_STATUS", "type": "STRING", "nullable": true},
+            {"name": "ONBOARDED_DATE", "type": "DATE", "nullable": true},
+            {"name": "CREDIT_LIMIT", "type": "DECIMAL(12,2)", "nullable": true},
+            {"name": "PREFERRED_CURRENCY", "type": "STRING", "nullable": true}
+          ]
+        },
+        {
+          "name": "inventory_items",
+          "row_count": 20,
+          "columns": [
+            {"name": "SKU", "type": "STRING", "nullable": false},
+            {"name": "ITEM_DESCRIPTION", "type": "STRING", "nullable": false},
+            {"name": "DEPARTMENT", "type": "STRING", "nullable": true},
+            {"name": "ITEM_CLASS", "type": "STRING", "nullable": true},
+            {"name": "RETAIL_PRICE", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "WHOLESALE_COST", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "SUPPLIER_ID", "type": "STRING", "nullable": true},
+            {"name": "SUPPLIER_NAME", "type": "STRING", "nullable": true},
+            {"name": "COUNTRY_OF_ORIGIN", "type": "STRING", "nullable": true},
+            {"name": "WEIGHT_KG", "type": "DECIMAL(6,2)", "nullable": true},
+            {"name": "IS_DISCONTINUED", "type": "BOOLEAN", "nullable": true}
+          ]
+        },
+        {
+          "name": "purchase_orders",
+          "row_count": 15,
+          "columns": [
+            {"name": "PO_NUMBER", "type": "STRING", "nullable": false},
+            {"name": "CLIENT_CODE", "type": "STRING", "nullable": false},
+            {"name": "PURCHASE_DATE", "type": "DATE", "nullable": true},
+            {"name": "ORDER_TOTAL", "type": "DECIMAL(12,2)", "nullable": true},
+            {"name": "CURRENCY", "type": "STRING", "nullable": true},
+            {"name": "EXCHANGE_RATE_USD", "type": "DECIMAL(8,4)", "nullable": true},
+            {"name": "PO_STATUS", "type": "STRING", "nullable": true},
+            {"name": "FULFILLMENT_DATE", "type": "DATE", "nullable": true},
+            {"name": "SHIPPING_METHOD", "type": "STRING", "nullable": true},
+            {"name": "NOTES", "type": "STRING", "nullable": true}
+          ]
+        },
+        {
+          "name": "po_line_items",
+          "row_count": 26,
+          "columns": [
+            {"name": "LINE_ID", "type": "DECIMAL(38,0)", "nullable": false},
+            {"name": "PO_NUMBER", "type": "STRING", "nullable": false},
+            {"name": "SKU", "type": "STRING", "nullable": false},
+            {"name": "QTY_ORDERED", "type": "DECIMAL(38,0)", "nullable": true},
+            {"name": "UNIT_COST", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "LINE_AMOUNT", "type": "DECIMAL(10,2)", "nullable": true},
+            {"name": "DISCOUNT_CODE", "type": "STRING", "nullable": true},
+            {"name": "DISCOUNT_AMOUNT", "type": "DECIMAL(10,2)", "nullable": true}
+          ]
+        }
+      ]
+    }
+  ]
+}

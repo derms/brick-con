@@ -105,9 +105,10 @@ def get_warehouse_id(profile: str) -> str:
 _warehouse_id: str = ""
 
 
-def run_sql(profile: str, sql: str, timeout: int = 60) -> dict:
+def run_sql(profile: str, sql: str, timeout: int = 50) -> dict:
     """Execute SQL via Databricks CLI."""
-    payload = {"statement": sql, "warehouse_id": _warehouse_id, "wait_timeout": f"{timeout}s", "on_wait_timeout": "CANCEL"}
+    wait = min(timeout, 50)  # Starter warehouses cap at 50s
+    payload = {"statement": sql, "warehouse_id": _warehouse_id, "wait_timeout": f"{wait}s", "on_wait_timeout": "CANCEL"}
     cmd = ["databricks", "api", "post", "/api/2.0/sql/statements", "--profile", profile, "--json", json.dumps(payload)]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 10)
     if result.returncode != 0:
