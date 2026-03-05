@@ -60,10 +60,27 @@ BRANDS = [
 ]
 
 
+def get_warehouse_id(profile: str) -> str:
+    """Get the first available SQL warehouse ID."""
+    cmd = ["databricks", "warehouses", "list", "--profile", profile, "--output", "json"]
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    if result.returncode == 0:
+        warehouses = json.loads(result.stdout)
+        if warehouses:
+            return warehouses[0]["id"]
+    print("  ERROR: No SQL warehouse found. Create one first.", file=sys.stderr)
+    sys.exit(1)
+
+
+# Will be set in main()
+_warehouse_id: str = ""
+
+
 def run_sql(profile: str, sql: str, timeout: int = 60) -> dict:
     """Execute SQL via Databricks CLI."""
     payload = {
         "statement": sql,
+        "warehouse_id": _warehouse_id,
         "wait_timeout": f"{timeout}s",
         "on_wait_timeout": "CANCEL",
     }
@@ -215,9 +232,13 @@ def main():
     catalog = args.catalog
     profile = args.profile
 
+    global _warehouse_id
+    _warehouse_id = get_warehouse_id(profile)
+
     print("=== Generating Meridian Commerce Data ===")
-    print(f"Profile: {profile}")
-    print(f"Target:  {catalog}.{SCHEMA}")
+    print(f"Profile:   {profile}")
+    print(f"Warehouse: {_warehouse_id}")
+    print(f"Target:    {catalog}.{SCHEMA}")
     print()
 
     # 1. Create catalog and schema
