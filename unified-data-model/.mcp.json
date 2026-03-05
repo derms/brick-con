@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "databricks": {
+      "command": "uvx",
+      "args": ["--from", "databricks-ai-dev-kit", "databricks-mcp-server"],
+      "defer_loading": true
+    }
+  }
+}

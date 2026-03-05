@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Build outputs
+frontend/dist/
+
+# Project context (contains workspace-specific info)
+.unified-model-context.json
+sources_manifest.json
+data_model.json
+data_model.sql
+insights.json
+
+# Databricks resources
+.databricks-resources.json
+
+# OS
+.DS_Store

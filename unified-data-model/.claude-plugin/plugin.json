@@ -1,0 +1,13 @@
+{
+  "name": "unified-data-model",
+  "version": "1.0.0",
+  "description": "End-to-end multi-source data integration: connect, federate, model, deploy pipelines, create dashboards & Genie Spaces, and generate insights via a stylish app",
+  "author": {
+    "name": "Dermot Smyth"
+  },
+  "repository": "https://github.com/databricks-solutions/ai-dev-kit",
+  "keywords": ["databricks", "data-model", "federation", "delta-sharing", "lakeflow-connect", "genie", "pipelines", "dashboards"],
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "agents": "./agents/"
+}
