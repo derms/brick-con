@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "scenario": "Post-acquisition unification: Meridian Commerce + Apex Retail",
+  "target_catalog": "unified_commerce",
+  "target_schema": "gold",
+  "industry_standard": "NRF (National Retail Federation)",
+  "deduplication_key": "email (customers matched across systems by email address)",
+  "tables": [
+    {
+      "name": "dim_customer",
+      "type": "dimension",
+      "scd_type": 2,
+      "grain": "One row per customer (deduplicated across Meridian + Apex)",
+      "columns": [
+        {"name": "customer_key", "type": "BIGINT", "description": "Surrogate key"},
+        {"name": "meridian_customer_id", "type": "INT", "description": "From meridian.commerce.customers.customer_id (NULL if Apex-only)"},
+        {"name": "apex_client_code", "type": "STRING", "description": "From apex_retail.operations.clients.client_code (NULL if Meridian-only)"},
+        {"name": "customer_name", "type": "STRING", "description": "COALESCE(meridian first_name||last_name, apex full_name)"},
+        {"name": "email", "type": "STRING", "description": "Dedup key: COALESCE(meridian.email, apex.contact_email)"},
+        {"name": "phone", "type": "STRING", "description": "COALESCE(meridian.phone, apex.phone_number)"},
+        {"name": "region", "type": "STRING", "description": "Standardized: meridian.region or mapped apex.territory_code"},
+        {"name": "customer_type", "type": "STRING", "description": "From apex.client_type (RETAIL/WHOLESALE/ENTERPRISE) or 'RETAIL' for Meridian-only"},
+        {"name": "loyalty_tier", "type": "STRING", "description": "Derived from combined spend"},
+        {"name": "signup_date", "type": "DATE", "description": "LEAST(meridian.created_at, apex.onboarded_date)"},
+        {"name": "is_active", "type": "BOOLEAN"},
+        {"name": "source_system", "type": "STRING", "description": "'meridian', 'apex', or 'both'"},
+        {"name": "_loaded_at", "type": "TIMESTAMP"},
+        {"name": "_is_current", "type": "BOOLEAN"},
+        {"name": "_valid_from", "type": "TIMESTAMP"},
+        {"name": "_valid_to", "type": "TIMESTAMP"}
+      ],
+      "source_mappings": [
+        {"target": "customer_name", "sources": ["CONCAT(meridian.customers.first_name, ' ', meridian.customers.last_name)", "apex.clients.full_name"]},
+        {"target": "email", "sources": ["meridian.customers.email", "apex.clients.contact_email"]},
+        {"target": "region", "sources": ["meridian.customers.region", "CASE apex.clients.territory_code WHEN 'NE' THEN 'Northeast' WHEN 'SE' THEN 'Southeast' WHEN 'MW' THEN 'Midwest' WHEN 'WS' THEN 'West' WHEN 'SW' THEN 'Southwest' END"]}
+      ]
+    },
+    {
+      "name": "dim_product",
+      "type": "dimension",
+      "scd_type": 1,
+      "grain": "One row per product (separate products from each system, no dedup)",
+      "columns": [
+        {"name": "product_key", "type": "BIGINT", "description": "Surrogate key"},
+        {"name": "product_id", "type": "STRING", "description": "Unified: CAST(meridian.product_id AS STRING) or apex.sku"},
+        {"name": "product_name", "type": "STRING", "description": "meridian.name or apex.item_description"},
+        {"name": "category", "type": "STRING", "description": "Standardized: meridian.category or mapped apex.department"},
+        {"name": "subcategory", "type": "STRING", "description": "meridian.subcategory or apex.item_class"},
+        {"name": "retail_price", "type": "DOUBLE", "description": "meridian.price or apex.retail_price"},
+        {"name": "cost_price", "type": "DOUBLE", "description": "meridian.cost or apex.wholesale_cost"},
+        {"name": "margin_pct", "type": "DOUBLE", "description": "Derived: (retail_price - cost_price) / retail_price"},
+        {"name": "brand", "type": "STRING", "description": "meridian.brand (NULL for Apex products)"},
+        {"name": "supplier_name", "type": "STRING", "description": "apex.supplier_name (NULL for Meridian products)"},
+        {"name": "source_system", "type": "STRING"},
+        {"name": "_loaded_at", "type": "TIMESTAMP"}
+      ],
+      "category_mapping": {
+        "meridian_to_unified": {"Electronics": "Electronics", "Home & Garden": "Home", "Apparel": "Fashion", "Sports": "Lifestyle", "Grocery": "Food & Bev"},
+        "apex_to_unified": {"Technology": "Electronics", "Home": "Home", "Fashion": "Fashion", "Lifestyle": "Lifestyle", "Food & Bev": "Food & Bev"}
+      }
+    },
+    {
+      "name": "dim_date",
+      "type": "dimension",
+      "scd_type": 0,
+      "grain": "One row per calendar date (2020-01-01 to 2030-12-31)",
+      "columns": [
+        {"name": "date_key", "type": "INT"},
+        {"name": "calendar_date", "type": "DATE"},
+        {"name": "year", "type": "INT"},
+        {"name": "quarter", "type": "INT"},
+        {"name": "month", "type": "INT"},
+        {"name": "month_name", "type": "STRING"},
+        {"name": "day_of_week", "type": "INT"},
+        {"name": "day_name", "type": "STRING"},
+        {"name": "is_weekend", "type": "BOOLEAN"}
+      ]
+    },
+    {
+      "name": "fact_orders",
+      "type": "fact",
+      "grain": "One row per order line item (unified from both systems)",
+      "columns": [
+        {"name": "order_line_key", "type": "BIGINT", "description": "Surrogate key"},
+        {"name": "customer_key", "type": "BIGINT", "description": "FK to dim_customer"},
+        {"name": "product_key", "type": "BIGINT", "description": "FK to dim_product"},
+        {"name": "date_key", "type": "INT", "description": "FK to dim_date"},
+        {"name": "order_id", "type": "STRING", "description": "meridian.order_id or apex.po_number"},
+        {"name": "order_date", "type": "DATE"},
+        {"name": "quantity", "type": "INT"},
+        {"name": "unit_price_local", "type": "DOUBLE", "description": "Price in original currency"},
+        {"name": "currency", "type": "STRING", "description": "USD for Meridian, varies for Apex"},
+        {"name": "exchange_rate_usd", "type": "DOUBLE", "description": "1.0 for Meridian, from apex.exchange_rate_usd"},
+        {"name": "amount_usd", "type": "DOUBLE", "description": "Standardized: line_total * exchange_rate for Apex, line_total for Meridian"},
+        {"name": "discount_amount_usd", "type": "DOUBLE"},
+        {"name": "cost_amount_usd", "type": "DOUBLE", "description": "Derived: quantity * product.cost_price"},
+        {"name": "margin_usd", "type": "DOUBLE", "description": "Derived: amount_usd - cost_amount_usd"},
+        {"name": "order_status", "type": "STRING", "description": "Standardized: completed/shipped/processing/cancelled/returned"},
+        {"name": "payment_method", "type": "STRING"},
+        {"name": "source_system", "type": "STRING"},
+        {"name": "_loaded_at", "type": "TIMESTAMP"}
+      ],
+      "status_mapping": {
+        "meridian_to_unified": {"completed": "completed", "shipped": "shipped", "processing": "processing", "cancelled": "cancelled", "returned": "returned"},
+        "apex_to_unified": {"FULFILLED": "completed", "PENDING": "processing", "BACKORDERED": "processing", "CANCELLED": "cancelled", "REFUNDED": "returned"}
+      }
+    }
+  ]
+}
