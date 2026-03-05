@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero-banner.svg" alt="brick-con: Multi-source data unification on Databricks" width="100%"/>
+  <img src="docs/images/hero-banner.svg" alt="unified-data-model: Multi-source data unification on Databricks" width="100%"/>
 </p>
 
 <p align="center">
@@ -16,7 +16,14 @@
 
 ## What is this?
 
-**brick-con** is a Claude Code plugin that unifies data from multiple sources into a single, governed data model on Databricks. It handles the hard parts:
+This is our entry for **brick-con**, an internal Databricks competition. It contains:
+
+- **`unified-data-model/`** -- a Claude Code plugin that unifies multi-source data into a governed model on Databricks
+- **`zero-to-hero/`** -- a complete end-to-end demo showcasing a post-acquisition data unification scenario
+
+### The Plugin: unified-data-model
+
+**unified-data-model** is a Claude Code plugin that handles the hard parts of multi-source data unification:
 
 - **Schema conflicts** -- different column names, data types, and ID formats across systems
 - **Currency conversion** -- multi-currency orders normalized to a single base
@@ -111,7 +118,7 @@ bash <(curl -sL https://raw.githubusercontent.com/databricks-solutions/ai-dev-ki
 
 ---
 
-## The Demo
+## The Demo: zero-to-hero
 
 The [`zero-to-hero/`](zero-to-hero/) directory contains a complete end-to-end demo with a realistic post-acquisition scenario.
 
@@ -165,7 +172,7 @@ Supported federation targets: PostgreSQL, MySQL, SQL Server, Snowflake, BigQuery
 
 ---
 
-## Plugin Architecture
+## Plugin Architecture (`unified-data-model/`)
 
 ```
 unified-data-model/
@@ -229,5 +236,5 @@ unified-data-model/
 ---
 
 <p align="center">
-  <sub>Built with <a href="https://github.com/databricks-solutions/ai-dev-kit">Databricks AI Dev Kit</a> and <a href="https://claude.ai/claude-code">Claude Code</a></sub>
+  <sub>Built for <strong>brick-con</strong> with <a href="https://github.com/databricks-solutions/ai-dev-kit">Databricks AI Dev Kit</a> and <a href="https://claude.ai/claude-code">Claude Code</a></sub>
 </p>
